@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: Kraft-Prod-Poducer
+ # config:
+   #  import:
+   #  - classpath:kafka-producer-config.yml
+app:
+  service:
+    url: https://jsonplaceholder.typicode.com/comments
+logging:
+  level:
+    org.apache.kafka: INFO
+    org.springframework.kafka: INFO
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        # Use "*" only in secure internal networks; otherwise list specific endpoints
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always # Shows diskSpace, ping, and Kafka/DB health details
+      probes:
+        enabled: true # Enables /actuator/health/liveness and /actuator/health/readiness
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name:my-service}
+    version: 1.0.0

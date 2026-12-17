@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9192,localhost:9292
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+        linger.ms: 5
+        spring.json.add.type.headers: false
+
+    listener:
+      ack-mode: record
+      concurrency: 3
+
+    admin:
+      auto-create: true
+      fail-fast: true
